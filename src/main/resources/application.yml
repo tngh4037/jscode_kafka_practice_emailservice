@@ -1,0 +1,24 @@
+server:
+  port: 8081
+
+spring:
+  kafka:
+    bootstrap-servers:
+      - ${KAFKA_EC2_ADDRESS}:9092
+      - ${KAFKA_EC2_ADDRESS}:19092
+      - ${KAFKA_EC2_ADDRESS}:29092
+    consumer:
+      # 메시지 읽어올 때, key를 어떤 방식으로 역직렬화 해서 읽어올 지 설정
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      # 메시지 읽어올 때, value를 어떤 방식으로 역직렬화 해서 읽어올 지 설정
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      # 컨슈머 그룹이 메시지를 누락없이 처음부터 읽어오도록 설정
+      auto-offset-reset: earliest
+  h2:
+    console:
+      enabled: true
+  datasource:
+    url: jdbc:h2:mem:emailDB
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
